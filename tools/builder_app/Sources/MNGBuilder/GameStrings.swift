@@ -15,7 +15,11 @@ enum GameCatalog {
 }
 
 extension T {
+    #if os(macOS)
+    static let zh = (Bundle.main.preferredLocalizations.first ?? "en").hasPrefix("zh")
+    #else
     static let zh = (Locale.preferredLanguages.first ?? "en").hasPrefix("zh")
+    #endif
     static func s(_ en: String, _ cn: String) -> String { zh ? cn : en }
 
     #if os(macOS)
